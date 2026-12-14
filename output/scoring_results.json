@@ -34,5 +34,23 @@
             "contact": "Not matched"
         },
         "saved_at": "2026-12-14T15:30:49.241053"
+    },
+    {
+        "industry": "Rental",
+        "product_service": "Service",
+        "score": 100,
+        "components": {
+            "industry": true,
+            "product": true,
+            "geography": true,
+            "contact": true
+        },
+        "reasons": {
+            "industry": "Matched",
+            "product": "Matched",
+            "geography": "Matched",
+            "contact": "Matched"
+        },
+        "saved_at": "2026-12-14T15:52:23.034204"
     }
 ]

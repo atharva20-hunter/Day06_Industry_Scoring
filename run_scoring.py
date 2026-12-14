@@ -13,8 +13,8 @@ result = calculate_score(
     industry=classification["industry"],
     product_service=classification["product_service"],
     geography_match=True,
-    contact_available=False
-)
+    contact_available=True
+    )
 
 # Save the result
 save_score(result)
