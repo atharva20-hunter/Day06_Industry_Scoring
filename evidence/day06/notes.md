@@ -1,46 +1,18 @@
 # Day 06 – Industry Classification and Scoring
 
-## 1. Assignment Overview
+## 1. Objective
+Implemented a rule-based system to classify businesses by industry and Product/Service type, calculate a score out of 100, and save scoring results.
 
-Implemented a rule-based business industry classification and scoring system.
+## 2. Implementation
+- `config/categories.json` – Stores keywords for Rental, Manufacturing, Logistics, IT and Education.
+- `scoring.py` – Handles classification, scoring, weight validation and saving results.
+- `run_scoring.py` – Runs the complete scoring workflow.
+- `tests/test_scoring.py` – Contains 10 labelled cases and additional validation tests.
+- `output/scoring_results.json` – Stores scoring results.
 
-The system identifies:
-- Industry
-- Product or Service
-- Geography match
-- Contact availability
-- Final score out of 100
+Unmatched business descriptions are classified as `Unknown`.
 
-It also saves scoring components, reasons and final scores in a JSON file.
-
-## 2. Project Files
-
-- `config/categories.json` – Stores industry keywords for rental, manufacturing, logistics, IT and education.
-- `scoring.py` – Contains classification, weight validation, scoring and JSON saving functions.
-- `run_scoring.py` – Executes the classification and scoring workflow.
-- `tests/test_scoring.py` – Contains 10 labelled cases and validation tests.
-- `output/scoring_results.json` – Stores generated scoring results.
-- `evidence/day06/notes.md` – Documents assignment implementation and learning evidence.
-
-## 3. Industry and Product/Service Classification
-
-Implemented keyword-based classification for five industries:
-
-1. Rental
-2. Manufacturing
-3. Logistics
-4. IT
-5. Education
-
-Each industry contains Product and Service keyword categories.
-
-The system checks business descriptions against these keywords and identifies the matching industry and type.
-
-If no keyword matches, the result is classified as Unknown.
-
-## 4. Scoring Components and Weights
-
-The scoring system uses four binary components.
+## 3. Scoring Weights
 
 | Component | Weight |
 |---|---:|
@@ -50,121 +22,58 @@ The scoring system uses four binary components.
 | Contact | 10 |
 | **Total** | **100** |
 
-Note: The 40/30 split between Industry and Product/Service is an implementation assumption approved during development.
+The 40/30 split is an implementation assumption. Invalid weights that do not total 100 are rejected.
 
-Each component has a Boolean value:
-- True – Component matched.
-- False – Component did not match.
+Each component has a match status and an explanatory reason. The final score is the sum of the weights for matched components.
 
-The final score is calculated by adding the weights of matched components.
+## 4. Test Results
 
-## 5. Component Reasons and Score Saving
+Command: `py -m unittest discover -s tests -v`
 
-Implemented a `save_score()` function in `scoring.py`.
+- 10 labelled cases: Passed
+- Full match: 100
+- Without contact: 90
+- Without contact and geography: 70
+- Unknown industry receives no industry or Product/Service points.
+- Invalid weights: Rejected
+- JSON saving test: Passed
 
-The function saves the following information in `output/scoring_results.json`:
+**Final test status: All tests passed.**
 
-- Industry
-- Product/Service
-- Final score
-- Binary scoring components
-- Reasons for each component
-- Saved timestamp
+## 5. Live Demonstration
 
-Example:
-- Industry: Matched
-- Product: Matched
-- Geography: Matched
-- Contact: Matched
-- Final Score: 100
+Sample description: `Property rental and leasing`
 
-The JSON output was generated and verified successfully.
+- With contact available: Score 100.
+- After changing contact availability to False: Score 90.
 
-## 6. Test Results
+The changed result and component reasons were saved in the JSON output file.
 
-Executed the following command:
+## 6. Learning Evidence
 
-`py -m unittest discover -s tests -v`
+**Pandas GroupBy**
+- Topic: Grouping and aggregation.
+- Concept: GroupBy separates records into groups and supports calculations such as count, sum and average.
+- Application: Can be used to summarize business scores by industry. Not directly implemented.
 
-Results:
+**Scikit-learn Text Analytics**
+- Topic: Tokenization and feature extraction.
+- Concept: Tokenization splits text into smaller units; feature extraction converts text into usable features.
+- Application: The current project uses predefined keyword matching instead of machine-learning feature extraction or model training.
 
-- Total test methods: 3
-- Labelled cases: 10
-- Invalid weights test: Passed
-- Unknown industry test: Passed
-- Final test status: Passed
+## 7. Dependencies and Limitations
 
-### Acceptance Checks
-
-| Test condition | Expected score | Actual score |
-|---|---:|---:|
-| Full match | 100 | 100 |
-| Missing contact | 90 | 90 |
-| Missing contact and geography | 70 | 70 |
-| Unknown with geography and contact | 30 | 30 |
-| Unknown without geography | 10 | 10 |
-
-Additional checks:
-- Unknown industry receives no industry or product points.
-- Invalid scoring weights are rejected.
-- All 10 labelled cases passed.
-
-## 7. Learning Evidence
-
-### Reference 1: Pandas GroupBy
-
-Reference: https://pandas.pydata.org/docs/user_guide/groupby.html
-
-**Section studied:** GroupBy operations and aggregation.
-
-**Concept learned:** GroupBy divides data into groups and allows calculations such as count, sum and average for each group.
-
-**Where it applies:** This concept can be used to summarize business scores by industry. Pandas GroupBy is not directly implemented in the current scoring code.
-
-### Reference 2: Scikit-learn Working with Text Data
-
-Reference: https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html
-
-**Section studied:** Tokenization and feature extraction concepts.
-
-**Concept learned:** Tokenization breaks text into smaller units, while feature extraction converts text into a representation that can be processed.
-
-**Where it applies:** The current implementation uses predefined keyword matching from `categories.json`. Scikit-learn feature extraction and model training are not implemented.
-
-## 8. Dependencies
-
-- Python standard library
-- No external Python packages required.
-
-## 9. Limitations
-
+- Uses Python standard-library modules; no external packages required.
 - Classification depends on predefined keywords.
 - Unmatched descriptions are classified as Unknown.
-- Keyword matching currently uses substring matching.
-- If multiple keywords match, the longest matching keyword is preferred.
-- Scoring weights are rule-based.
-- The final score is not a conversion probability.
+- Results are stored in a local JSON file.
 - No predictive model is trained.
-- Results are saved in a local JSON file rather than a database.
+- The score is not a conversion probability.
+- This is a separate runnable project and repository.
 
-## 10. Project Status
+## 8. Submission Details
 
-- [x] Industry keyword mapping implemented.
-- [x] Product/Service classification implemented.
-- [x] Unknown industry handling implemented.
-- [x] Binary scoring components implemented.
-- [x] Component reasons generated.
-- [x] Final score calculated.
-- [x] Scoring weight validation implemented.
-- [x] Scoring results saved to JSON.
-- [x] Saved output verified.
-- [x] Ten labelled cases tested.
-- [x] Invalid weights tested.
-- [x] Scoring workflow demonstrated.
-
-## 11. Submission Details
-
-- Daily hours: To be filled.
-- Blockers: To be filled.
-- Next steps: Final review and Git commit.
-- Git commit hash: To be filled after committing.
+- Daily hours: **8 hours**
+- Blockers: To be confirmed.
+- Next steps: Final Git review, commit and push to GitHub.
+- Git commit hash:a2e7425
