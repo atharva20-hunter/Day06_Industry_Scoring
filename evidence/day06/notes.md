@@ -77,3 +77,7 @@ The changed result and component reasons were saved in the JSON output file.
 - Blockers: To be confirmed.
 - Next steps: Final Git review, commit and push to GitHub.
 - Git commit hash:a2e7425
+
+## 9. For execution
+1. execute run_scoring.py - py run_scoring.py
+2. execuit test - py -m unittest discover -s tests -v
