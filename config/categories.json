@@ -1,0 +1,57 @@
+{
+    "rental": {
+        "product": [],
+        "service": [
+            "rental",
+            "renting",
+            "leasing",
+            "property rent",
+            "equipment hire"
+        ]
+    },
+    "manufacturing": {
+        "product": [
+            "manufacturing",
+            "factory",
+            "production",
+            "machinery",
+            "industrial goods"
+        ],
+        "service": []
+    },
+    "logistics": {
+        "product": [],
+        "service": [
+            "logistics",
+            "transport",
+            "delivery",
+            "shipping",
+            "warehouse"
+        ]
+    },
+    "it": {
+        "product": [
+            "software product",
+            "software",
+            "application",
+            "saas"
+        ],
+        "service": [
+            "software development",
+            "it consulting",
+            "technical support",
+            "web development",
+            "programming"
+        ]
+    },
+    "education": {
+        "product": [],
+        "service": [
+            "education",
+            "school",
+            "college",
+            "teaching",
+            "training"
+        ]
+    }
+}
