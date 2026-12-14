@@ -1,11 +1,9 @@
-
 import json
 from pathlib import Path
-from datetime import datetime
 
 
-# Default scoring weights
-# Industry/Product split is our documented assumption.
+BASE_DIR = Path(__file__).resolve().parent
+
 DEFAULT_WEIGHTS = {
     "industry": 40,
     "product": 30,
@@ -13,28 +11,24 @@ DEFAULT_WEIGHTS = {
     "contact": 10
 }
 
-
-# Load industry categories from JSON
 def load_categories():
-    config_path = Path(__file__).parent / "config" / "categories.json"
+    config_file = BASE_DIR / "config" / "categories.json"
 
-    with open(config_path, "r", encoding="utf-8") as file:
+    with open(config_file, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
-# Validate scoring weights
 def validate_weights(weights):
-    required_components = {
-        "industry", "product", "geography", "contact"
-    }
+    required = {"industry", "product", "geography", "contact"}
 
-    if set(weights.keys()) != required_components:
+    if set(weights.keys()) != required:
         raise ValueError("Invalid scoring components")
 
     if any(
-        not isinstance(weight, (int, float)) or isinstance(weight, bool)
-        or weight < 0
-        for weight in weights.values()
+        not isinstance(value, (int, float))
+        or isinstance(value, bool)
+        or value < 0
+        for value in weights.values()
     ):
         raise ValueError("Weights must be non-negative numbers")
 
@@ -42,7 +36,6 @@ def validate_weights(weights):
         raise ValueError("Scoring weights must total 100")
 
 
-# Identify industry and product/service
 def classify_business(description):
     categories = load_categories()
     text = description.lower()
@@ -63,7 +56,6 @@ def classify_business(description):
             "product_service": "Unknown"
         }
 
-    # Prefer the longest matching keyword
     _, industry, product_service = max(matches)
 
     return {
@@ -72,67 +64,73 @@ def classify_business(description):
     }
 
 
-# Calculate final business score
-def calculate_score(
-    industry,
-    product_service,
-    geography_match,
-    contact_available,
-    weights=None
-):
+def parse_boolean(value):
+    value = str(value).strip().lower()
+
+    if value in ("true", "1", "yes"):
+        return True
+
+    if value in ("false", "0", "no"):
+        return False
+
+    raise ValueError(f"Invalid Boolean value: {value}")
+
+
+def calculate_score(business, weights=None):
     if weights is None:
         weights = DEFAULT_WEIGHTS.copy()
 
     validate_weights(weights)
 
-    industry_match = industry != "Unknown"
-    product_match = (
-        industry_match and product_service != "Unknown"
-    )
+    classification = classify_business(business["description"])
 
-    components = {
-        "industry": industry_match,
-        "product": product_match,
+    industry = classification["industry"]
+    product_service = classification["product_service"]
+
+    geography_match = parse_boolean(business["geography_match"])
+    contact_available = parse_boolean(business["contact_available"])
+
+    matches = {
+        "industry": industry != "Unknown",
+        "product": (
+            industry != "Unknown"
+            and product_service != "Unknown"
+        ),
         "geography": geography_match,
         "contact": contact_available
     }
 
-    reasons = {}
+    reasons = {
+        "industry": "Industry identified" if matches["industry"]
+        else "Industry not identified",
+
+        "product": "Product/Service identified" if matches["product"]
+        else "Product/Service not identified",
+
+        "geography": "Geography matched" if matches["geography"]
+        else "Geography not matched",
+
+        "contact": "Contact available" if matches["contact"]
+        else "Contact not available"
+    }
+
+    components = {}
     score = 0
 
-    for component, matched in components.items():
-        if matched:
-            score += weights[component]
-            reasons[component] = "Matched"
-        else:
-            reasons[component] = "Not matched"
+    for component, matched in matches.items():
+        points = weights[component] if matched else 0
+        score += points
+
+        components[component] = {
+            "matched": matched,
+            "reason": reasons[component],
+            "points": points
+        }
 
     return {
+        "business_name": business["business_name"],
         "industry": industry,
         "product_service": product_service,
         "score": score,
-        "components": components,
-        "reasons": reasons
+        "components": components
     }
-
-
-# Save scoring result to a JSON file
-def save_score(result):
-    output_dir = Path(__file__).parent / "output"
-    output_dir.mkdir(exist_ok=True)
-
-    output_file = output_dir / "scoring_results.json"
-
-    if output_file.exists():
-        with open(output_file, "r", encoding="utf-8") as file:
-            results = json.load(file)
-    else:
-        results = []
-
-    saved_result = result.copy()
-    saved_result["saved_at"] = datetime.now().isoformat()
-
-    results.append(saved_result)
-
-    with open(output_file, "w", encoding="utf-8") as file:
-        json.dump(results, file, indent=4)

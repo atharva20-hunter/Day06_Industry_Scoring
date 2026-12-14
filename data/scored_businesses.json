@@ -1,0 +1,282 @@
+[
+    {
+        "business_name": "Rental Business",
+        "industry": "Rental",
+        "product_service": "Service",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "Manufacturing Business",
+        "industry": "Manufacturing",
+        "product_service": "Product",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "Logistics Business",
+        "industry": "Logistics",
+        "product_service": "Service",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "IT Product Business",
+        "industry": "IT",
+        "product_service": "Product",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "IT Service Business",
+        "industry": "IT",
+        "product_service": "Service",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "Education Business",
+        "industry": "Education",
+        "product_service": "Service",
+        "score": 100,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "Rental Without Contact",
+        "industry": "Rental",
+        "product_service": "Service",
+        "score": 90,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": false,
+                "reason": "Contact not available",
+                "points": 0
+            }
+        }
+    },
+    {
+        "business_name": "Manufacturing Without Contact and Geography",
+        "industry": "Manufacturing",
+        "product_service": "Product",
+        "score": 70,
+        "components": {
+            "industry": {
+                "matched": true,
+                "reason": "Industry identified",
+                "points": 40
+            },
+            "product": {
+                "matched": true,
+                "reason": "Product/Service identified",
+                "points": 30
+            },
+            "geography": {
+                "matched": false,
+                "reason": "Geography not matched",
+                "points": 0
+            },
+            "contact": {
+                "matched": false,
+                "reason": "Contact not available",
+                "points": 0
+            }
+        }
+    },
+    {
+        "business_name": "Unknown Business",
+        "industry": "Unknown",
+        "product_service": "Unknown",
+        "score": 30,
+        "components": {
+            "industry": {
+                "matched": false,
+                "reason": "Industry not identified",
+                "points": 0
+            },
+            "product": {
+                "matched": false,
+                "reason": "Product/Service not identified",
+                "points": 0
+            },
+            "geography": {
+                "matched": true,
+                "reason": "Geography matched",
+                "points": 20
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    },
+    {
+        "business_name": "Unknown Without Geography",
+        "industry": "Unknown",
+        "product_service": "Unknown",
+        "score": 10,
+        "components": {
+            "industry": {
+                "matched": false,
+                "reason": "Industry not identified",
+                "points": 0
+            },
+            "product": {
+                "matched": false,
+                "reason": "Product/Service not identified",
+                "points": 0
+            },
+            "geography": {
+                "matched": false,
+                "reason": "Geography not matched",
+                "points": 0
+            },
+            "contact": {
+                "matched": true,
+                "reason": "Contact available",
+                "points": 10
+            }
+        }
+    }
+]

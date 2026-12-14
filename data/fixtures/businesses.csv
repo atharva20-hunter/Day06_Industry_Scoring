@@ -1,0 +1,11 @@
+business_name,description,geography_match,contact_available
+Rental Business,Property rental and leasing,True,True
+Manufacturing Business,Manufacturing industrial goods,True,True
+Logistics Business,Transport and delivery services,True,True
+IT Product Business,Software product development,True,True
+IT Service Business,IT consulting and technical support,True,True
+Education Business,School education and teaching,True,True
+Rental Without Contact,Property rental,True,False
+Manufacturing Without Contact and Geography,Manufacturing machinery,False,False
+Unknown Business,Organic farming,True,True
+Unknown Without Geography,Unrelated business activity,False,True

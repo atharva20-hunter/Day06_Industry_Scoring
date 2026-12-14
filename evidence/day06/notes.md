@@ -1,16 +1,19 @@
+
 # Day 06 – Industry Classification and Scoring
 
 ## 1. Objective
-Implemented a rule-based system to classify businesses by industry and Product/Service type, calculate a score out of 100, and save scoring results.
+Implemented a rule-based system to classify businesses by industry and Product/Service type, calculate scores out of 100, and generate an industry-wise report.
 
 ## 2. Implementation
 - `config/categories.json` – Stores keywords for Rental, Manufacturing, Logistics, IT and Education.
-- `scoring.py` – Handles classification, scoring, weight validation and saving results.
-- `run_scoring.py` – Runs the complete scoring workflow.
+- `scoring.py` – Handles classification, scoring, Boolean validation and scoring weights.
+- `run_scoring.py` – Reads CSV records, calculates scores, saves JSON results and generates a Pandas report.
+- `data/fixtures/businesses.csv` – Contains 10 sample business records.
+- `data/scored_businesses.json` – Stores the generated scoring results.
 - `tests/test_scoring.py` – Contains 10 labelled cases and additional validation tests.
-- `output/scoring_results.json` – Stores scoring results.
+- `requirements.txt` – Lists the Pandas dependency.
 
-Unmatched business descriptions are classified as `Unknown`.
+Unmatched business descriptions are classified as Unknown.
 
 ## 3. Scoring Weights
 
@@ -22,9 +25,9 @@ Unmatched business descriptions are classified as `Unknown`.
 | Contact | 10 |
 | **Total** | **100** |
 
-The 40/30 split is an implementation assumption. Invalid weights that do not total 100 are rejected.
+The 40/30 split between Industry and Product/Service is an implementation assumption.
 
-Each component has a match status and an explanatory reason. The final score is the sum of the weights for matched components.
+Each component records its match status, reason and points. The final score is the sum of matched component points. Invalid weights that do not total 100 are rejected.
 
 ## 4. Test Results
 
@@ -32,51 +35,56 @@ Command: `py -m unittest discover -s tests -v`
 
 - 10 labelled cases: Passed
 - Full match: 100
-- Without contact: 90
-- Without contact and geography: 70
+- Missing contact: 90
+- Missing contact and geography: 70
 - Unknown industry receives no industry or Product/Service points.
 - Invalid weights: Rejected
-- JSON saving test: Passed
+- Invalid Boolean values: Rejected.
 
-**Final test status: All tests passed.**
+**Final test status: All 4 test methods passed.**
 
-## 5. Live Demonstration
+## 5. CSV Workflow and Pandas Report
 
-Sample description: `Property rental and leasing`
+Command: `py run_scoring.py`
 
-- With contact available: Score 100.
-- After changing contact availability to False: Score 90.
+- Reads 10 sample records using `csv.DictReader()`.
+- Classifies each business and calculates its score.
+- Displays component reasons and points.
+- Saves results to `data/scored_businesses.json`.
+- Uses Pandas GroupBy to calculate count, mean, maximum and minimum scores by industry.
 
-The changed result and component reasons were saved in the JSON output file.
+The generated report includes Rental, Manufacturing, Logistics, IT, Education and Unknown.
 
 ## 6. Learning Evidence
 
 **Pandas GroupBy**
 - Topic: Grouping and aggregation.
-- Concept: GroupBy separates records into groups and supports calculations such as count, sum and average.
-- Application: Can be used to summarize business scores by industry. Not directly implemented.
+- Concept: GroupBy separates records into groups and calculates summaries such as count, average, maximum and minimum.
+- Application: Implemented in `run_scoring.py` using `df.groupby("industry")["score"].agg(...)`.
 
 **Scikit-learn Text Analytics**
 - Topic: Tokenization and feature extraction.
 - Concept: Tokenization splits text into smaller units; feature extraction converts text into usable features.
-- Application: The current project uses predefined keyword matching instead of machine-learning feature extraction or model training.
+- Application: Studied these concepts. The current implementation uses predefined keyword matching; scikit-learn feature extraction and model training are not implemented.
 
 ## 7. Dependencies and Limitations
-
-- Uses Python standard-library modules; no external packages required.
+- Python standard library modules: csv, json and pathlib.
+- External dependency: Pandas.
 - Classification depends on predefined keywords.
 - Unmatched descriptions are classified as Unknown.
-- Results are stored in a local JSON file.
+- Keyword matching currently uses substring matching.
+- CSV data contains sample fixture records, not real customer data.
+- Results are saved locally in JSON format.
 - No predictive model is trained.
 - The score is not a conversion probability.
-- This is a separate runnable project and repository.
+- This is a separate runnable assignment repository; integration into another application has not been demonstrated.
 
 ## 8. Submission Details
+- Daily hours: 8 hours (update to actual total before submission).
+- Blockers: None reported.
+- Next steps: Verify Git changes and push the final implementation.
+- Git commit hash: Update after final commit.
 
-- Daily hours: **8 hours**
-- Blockers: To be confirmed.
-- Next steps: Final Git review, commit and push to GitHub.
-- Git commit hash:a2e7425
 
 ## 9. For execution
 1. execute run_scoring.py - py run_scoring.py
