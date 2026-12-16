@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Inspection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="dashboard-header">
+        <p class="eyebrow">DATASET ANALYSIS</p>
+        <h1>Dataset Inspection</h1>
+        <p>Review your uploaded records and map the required business columns.</p>
+    </header>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Uploaded File</p>
+            <h2 style="font-size: 18px;">{{ filename }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Columns</p>
+            <h2>{{ columns|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Preview Records</p>
+            <h2>{{ sample|length }}</h2>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h2>Available Dataset Columns</h2>
+        <p>These are the columns detected in your uploaded file.</p>
+
+        <div class="column-list">
+            {% for column in columns %}
+                <span class="column-tag">{{ column }}</span>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Automatic Column Detection</h2>
+
+        {% if 'geography_match' in columns %}
+            <p class="detection-success">
+                ✓ Geography match column detected. Existing values will be used.
+            </p>
+        {% else %}
+            <p class="detection-info">
+                Geography will be calculated using the mapped city and state columns and your target settings.
+            </p>
+        {% endif %}
+
+        {% if 'contact_available' in columns %}
+            <p class="detection-success">
+                ✓ Contact availability column detected. Existing values will be used.
+            </p>
+        {% else %}
+            <p class="detection-info">
+                Contact availability will be determined using the mapped email and phone columns.
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Uploaded Records Preview</h2>
+        <p>Review the first five records before processing.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in columns %}
+                            <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in sample %}
+                    <tr>
+                        {% for column in columns %}
+                            <td>{{ record[column] }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Map Dataset Columns</h2>
+        <p>Select the column that represents each business field.</p>
+
+        <form action="/process-upload" method="POST">
+
+            <input type="hidden" name="filename" value="{{ filename }}">
+            <input type="hidden" name="target_mode" value="{{ target_mode }}">
+            <input type="hidden" name="target_city" value="{{ target_city }}">
+            <input type="hidden" name="target_state" value="{{ target_state }}">
+
+            {% set fields = [
+                ('business_name', 'Business Name', true),
+                ('description', 'Business Description', true),
+                ('city', 'Business City', false),
+                ('state', 'Business State', false),
+                ('email', 'Email Address', false),
+                ('phone', 'Phone Number', false)
+            ] %}
+
+            <div class="mapping-grid">
+
+                {% for field, label_text, required in fields %}
+
+                <div class="mapping-field">
+
+                    <label>{{ label_text }}</label>
+
+                    <select name="{{ field }}" {% if required %}required{% endif %}>
+
+                        {% if not required %}
+                            <option value="">Not Available</option>
+                        {% endif %}
+
+                        {% for column in columns %}
+                            <option value="{{ column }}">{{ column }}</option>
+                        {% endfor %}
+
+                    </select>
+
+                    {% if required %}
+                        <small>Required field</small>
+                    {% else %}
+                        <small>Optional field</small>
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="submit">
+                Confirm Columns and Generate Scoring Report →
+            </button>
+
+        </form>
+    </section>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        ← Back to Upload
+    </a>
+
+</div>
+
+</body>
+</html>

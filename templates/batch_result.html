@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Scoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="dashboard-header">
+        <p class="eyebrow">BUSINESS ANALYTICS REPORT</p>
+        <h1>Scoring Results Dashboard</h1>
+        <p>Overview of business classification and scoring performance.</p>
+    </header>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Businesses</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Average Score</p>
+            <h2>{{ average_score }}<span>/100</span></h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Highest Score</p>
+            <h2>{{ highest_score }}<span>/100</span></h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Lowest Score</p>
+            <h2>{{ lowest_score }}<span>/100</span></h2>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h2>Product / Service Classification</h2>
+
+        <div class="category-grid">
+
+            {% for category, count in category_summary.items() %}
+            <div class="category-card">
+                <p>{{ category }}</p>
+                <h2>{{ count }}</h2>
+                <span>Businesses</span>
+            </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Industry-wise Scoring Report</h2>
+        <p>Generated using Pandas GroupBy aggregation.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Industry</th>
+                        <th>Business Count</th>
+                        <th>Average Score</th>
+                        <th>Maximum Score</th>
+                        <th>Minimum Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in summary %}
+                    <tr>
+                        <td>{{ item.Industry }}</td>
+                        <td>{{ item['count'] }}</td>
+                        <td>{{ "%.1f"|format(item['mean']) }}</td>
+                        <td>{{ item['max'] }}</td>
+                        <td>{{ item['min'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Individual Business Results</h2>
+        <p>Classification, matched keyword and final score for every business.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Business Name</th>
+                        <th>Industry</th>
+                        <th>Product / Service</th>
+                        <th>Matched Keyword</th>
+                        <th>Final Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.business_name }}</td>
+                        <td>{{ result.industry }}</td>
+                        <td>{{ result.product_service }}</td>
+                        <td>{{ result.matched_keyword }}</td>
+                        <td><strong>{{ result.score }}/100</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Component-wise Scoring Details</h2>
+
+        {% for result in results %}
+
+        <div class="business-detail">
+            <h3>{{ result.business_name }} — {{ result.score }}/100</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Matched</th>
+                            <th>Points</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for component, details in result.components.items() %}
+                        <tr>
+                            <td>{{ component.title() }}</td>
+                            <td>{{ details.matched }}</td>
+                            <td>{{ details.points }}</td>
+                            <td>{{ details.reason }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% endfor %}
+    </section>
+
+    <section class="card download-section">
+        <h2>Download Final Report</h2>
+        <p>Download the detailed business scoring results in CSV format.</p>
+
+        <a class="download-button"
+           href="{{ url_for('download_file', filename=output_filename) }}">
+            Download Scored Business Report
+        </a>
+    </section>
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        ← Upload Another Dataset
+    </a>
+
+</div>
+
+</body>
+</html>

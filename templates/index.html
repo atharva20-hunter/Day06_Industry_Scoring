@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Industry Scoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="dashboard-header">
+            <p class="eyebrow">BUSINESS ANALYTICS</p>
+            <h1>Industry Scoring Dashboard</h1>
+            <p>Upload your business dataset to classify industries and evaluate business scores.</p>
+        </header>
+
+        <section class="card upload-card">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Upload Business Dataset</h2>
+                    <p>Import your business records to generate the scoring report.</p>
+                </div>
+                <div class="upload-icon">↑</div>
+            </div>
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+
+                <label>Select CSV or Excel File</label>
+                <input type="file" name="file" accept=".csv,.xlsx" required>
+
+                <p class="file-info">Supported formats: CSV and Excel (.xlsx)</p>
+
+                <div class="settings-section">
+                    <h3>Geography Settings</h3>
+
+                    <label>Target Geography</label>
+                    <select name="target_mode">
+                        <option value="city_state">Target City and State</option>
+                        <option value="state">Target State / Region</option>
+                        <option value="none">No Geography Filter</option>
+                    </select>
+
+                    <div class="form-grid">
+                        <div>
+                            <label>Target City</label>
+                            <input type="text" name="target_city" placeholder="Enter target city">
+                        </div>
+
+                        <div>
+                            <label>Target State / Region</label>
+                            <input type="text" name="target_state" placeholder="Enter target state">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Upload Dataset and Generate Report →</button>
+
+            </form>
+
+        </section>
+
+        <section class="info-grid">
+            <div class="info-card">
+                <h3>Industry Classification</h3>
+                <p>Identifies industries using predefined business keywords.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Business Scoring</h3>
+                <p>Calculates scores using industry, product, geography and contact components.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Analytics Report</h3>
+                <p>Displays business-level results and industry-wise score summaries.</p>
+            </div>
+        </section>
+
+        <footer>
+            Business Industry Scoring System | Rule-Based Analysis
+        </footer>
+
+    </div>
+
+</body>
+</html>
